@@ -1,0 +1,328 @@
+/* 전체 기본 여백 및 박스 크기 초기화 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* 어두운 남색(#0f172a) 배경과 기본 글꼴 설정 */
+body {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+  background-color: #0f172a;
+  color: #f8fafc;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  line-height: 1.5;
+}
+
+/* 짙은 회색(#1e293b) 중앙 카드 컨테이너 */
+.card {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 20px;
+  padding: 36px 32px;
+  width: 100%;
+  max-width: 560px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+  text-align: center;
+}
+
+/* 프로젝터 발표 화면(present.html)용 넓은 카드 */
+.card-wide {
+  max-width: 960px;
+}
+
+/* 제목 및 설명 텍스트 */
+h1 {
+  font-size: 1.9rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+  color: #ffffff;
+}
+
+h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.subtitle {
+  color: #94a3b8;
+  font-size: 0.98rem;
+  margin-bottom: 28px;
+}
+
+/* 입력 폼 영역 */
+.form-group {
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  margin-bottom: 8px;
+}
+
+input[type="text"],
+input[type="url"],
+input[type="number"] {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 1rem;
+  border-radius: 12px;
+  border: 2px solid #334155;
+  background-color: #0f172a;
+  color: #f8fafc;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+input:focus {
+  border-color: #6366f1;
+}
+
+.help-text {
+  font-size: 0.82rem;
+  color: #94a3b8;
+  margin-top: 6px;
+}
+
+/* 보라색(#6366f1) 기본 메인 버튼 */
+.btn-primary {
+  width: 100%;
+  padding: 16px 24px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: #6366f1;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #4f46e5;
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-primary:disabled {
+  background-color: #475569;
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+/* 보조 버튼 */
+.btn-secondary {
+  padding: 12px 20px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  background-color: #334155;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-secondary:hover {
+  background-color: #475569;
+}
+
+/* 상태 및 오류 메시지 박스 */
+.status-msg {
+  margin-top: 16px;
+  font-size: 0.92rem;
+  min-height: 22px;
+  color: #fbbf24;
+}
+
+.status-msg.error {
+  color: #f87171;
+}
+
+/* =========================================================
+   카훗(Kahoot) 스타일 4지선다 버튼 및 보기 카드 (빨강·파랑·노랑·초록)
+   ========================================================= */
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.option-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 22px 18px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  min-height: 84px;
+  word-break: keep-all;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.28);
+  transition: transform 0.1s, filter 0.2s, opacity 0.2s;
+}
+
+.option-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.28);
+}
+
+.option-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* 1번: 빨강, 2번: 파랑, 3번: 노랑, 4번: 초록 */
+.opt-1 { background-color: #e21b3c; }
+.opt-2 { background-color: #1368ce; }
+.opt-3 { background-color: #d89e00; color: #ffffff; text-shadow: 0 1px 2px rgba(0,0,0,0.35); }
+.opt-4 { background-color: #26890c; }
+
+/* 정답 공개 시 오답 흐리게 처리 */
+.option-dimmed {
+  opacity: 0.3;
+}
+
+.option-correct {
+  outline: 4px solid #ffffff;
+  transform: scale(1.02);
+}
+
+/* =========================================================
+   타이머 바 및 참가자 배지 스타일
+   ========================================================= */
+.timer-bar-wrap {
+  width: 100%;
+  height: 12px;
+  background-color: #0f172a;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 16px 0;
+}
+
+.timer-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #6366f1, #ec4899);
+  width: 100%;
+  transition: width 0.25s linear;
+}
+
+.player-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.badge {
+  background-color: #334155;
+  color: #f8fafc;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* =========================================================
+   최종 1·2·3등 시상대 (Podium) 스타일
+   ========================================================= */
+.podium-container {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 14px;
+  margin: 36px auto 28px;
+  max-width: 680px;
+  padding-top: 20px;
+}
+
+.podium-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.podium-name {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+  word-break: break-all;
+}
+
+.podium-score {
+  font-size: 0.92rem;
+  color: #cbd5e1;
+  margin-bottom: 10px;
+}
+
+.podium-stand {
+  width: 100%;
+  border-radius: 14px 14px 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 14px;
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: #0f172a;
+}
+
+/* 1등(가운데 가장 높음), 2등(왼쪽 중간), 3등(오른쪽 낮음) */
+.rank-1 .podium-stand {
+  height: 170px;
+  background: linear-gradient(180deg, #fde047, #eab308);
+}
+
+.rank-2 .podium-stand {
+  height: 125px;
+  background: linear-gradient(180deg, #e2e8f0, #94a3b8);
+}
+
+.rank-3 .podium-stand {
+  height: 95px;
+  background: linear-gradient(180deg, #fdba74, #c2410c);
+}
+
+/* 모바일 화면 반응형 조정 */
+@media (max-width: 600px) {
+  .card {
+    padding: 26px 20px;
+  }
+
+  h1 {
+    font-size: 1.55rem;
+  }
+
+  .options-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .option-btn {
+    min-height: 68px;
+    font-size: 1.05rem;
+  }
+
+  .podium-name {
+    font-size: 0.98rem;
+  }
+}
